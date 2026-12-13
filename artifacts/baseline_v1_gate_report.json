@@ -1,0 +1,36 @@
+{
+    "model": "baseline_v1",
+    "passed": true,
+    "checks": {
+        "f1": true,
+        "recall": true,
+        "invalid_pass_rate": true,
+        "eval_version": true
+    },
+    "metrics": {
+        "model": "baseline_v1",
+        "eval_version": "v1",
+        "accuracy": 0.875,
+        "precision": 0.7777777777777778,
+        "recall": 1.0,
+        "f1": 0.875,
+        "invalid_pass_rate": 1.0,
+        "confusion_matrix": [
+            [
+                7,
+                2
+            ],
+            [
+                0,
+                7
+            ]
+        ]
+    },
+    "thresholds": {
+        "eval_version": "v1",
+        "primary_metric": "f1",
+        "min_f1": 0.8,
+        "min_recall": 0.8,
+        "min_invalid_pass_rate": 1.0
+    }
+}

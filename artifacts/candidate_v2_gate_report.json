@@ -1,0 +1,36 @@
+{
+    "model": "candidate_v2",
+    "passed": true,
+    "checks": {
+        "f1": true,
+        "recall": true,
+        "invalid_pass_rate": true,
+        "eval_version": true
+    },
+    "metrics": {
+        "model": "candidate_v2",
+        "eval_version": "v1",
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "invalid_pass_rate": 1.0,
+        "confusion_matrix": [
+            [
+                9,
+                0
+            ],
+            [
+                0,
+                7
+            ]
+        ]
+    },
+    "thresholds": {
+        "eval_version": "v1",
+        "primary_metric": "f1",
+        "min_f1": 0.8,
+        "min_recall": 0.8,
+        "min_invalid_pass_rate": 1.0
+    }
+}

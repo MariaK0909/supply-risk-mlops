@@ -1,0 +1,19 @@
+{
+    "model": "baseline_v1",
+    "eval_version": "v1",
+    "accuracy": 0.875,
+    "precision": 0.7777777777777778,
+    "recall": 1.0,
+    "f1": 0.875,
+    "invalid_pass_rate": 1.0,
+    "confusion_matrix": [
+        [
+            7,
+            2
+        ],
+        [
+            0,
+            7
+        ]
+    ]
+}
