@@ -1,0 +1,8 @@
+
+{
+    "eval_version": "v1",
+    "primary_metric": "f1",
+    "min_f1": 0.80,
+    "min_recall": 0.80,
+    "min_invalid_pass_rate": 1.0
+}
