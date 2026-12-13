@@ -27,3 +27,6 @@ airflow.db
 .vscode/
 .DS_Store
 Thumbs.db
+# Generated model artifacts
+models/*.joblib
+!models/candidate_v2.joblib
