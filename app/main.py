@@ -1,4 +1,4 @@
-
+import joblib
 import json
 import os
 import time
@@ -39,7 +39,14 @@ MODEL_ALIAS = os.getenv(
     "MODEL_ALIAS",
     "champion"
 )
+MODEL_SOURCE = os.getenv(
+    "MODEL_SOURCE", "registry"
+)
 
+MODEL_PATH = ROOT / os.getenv(
+    "MODEL_PATH",
+    "models/candidate_v2.joblib"
+)
 LOG_DIR = ROOT / os.getenv(
     "LOG_DIR", "logs"
 )
@@ -49,32 +56,61 @@ LOG_DIR.mkdir(parents=True, exist_ok=True)
 LOG_FILE = LOG_DIR / "requests.jsonl"
 
 
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
 
-    mlflow.set_tracking_uri(TRACKING_URI)
+    if MODEL_SOURCE == "registry":
 
-    client = MlflowClient()
+        mlflow.set_tracking_uri(TRACKING_URI)
 
-    version = client.get_model_version_by_alias(
-        MODEL_NAME,
-        MODEL_ALIAS
-    )
+        client = MlflowClient()
 
-    model_uri = (
-        f"models:/{MODEL_NAME}/{version.version}"
-    )
+        version = client.get_model_version_by_alias(
+            MODEL_NAME,
+            MODEL_ALIAS
+        )
 
-    app.state.model = mlflow.sklearn.load_model(
-        model_uri
-    )
+        model_uri = (
+            f"models:/{MODEL_NAME}/{version.version}"
+        )
 
-    app.state.model_version = str(version.version)
-    app.state.run_id = version.run_id
+        app.state.model = mlflow.sklearn.load_model(
+            model_uri
+        )
+
+        app.state.model_version = str(version.version)
+        app.state.run_id = version.run_id
+
+    elif MODEL_SOURCE == "local":
+
+        app.state.model = joblib.load(MODEL_PATH)
+
+        with open(
+            ROOT / "artifacts" / "release.json",
+            encoding="utf-8"
+        ) as file:
+
+            release = json.load(file)
+
+        metadata = release["models"]["candidate_v2"]
+
+        app.state.model_version = metadata[
+            "registry_version"
+        ]
+
+        app.state.run_id = metadata["run_id"]
+
+    else:
+
+        raise ValueError(
+            f"Unknown MODEL_SOURCE: {MODEL_SOURCE}"
+        )
 
     print(
         f"Model loaded: {MODEL_NAME}, "
-        f"version={version.version}"
+        f"version={app.state.model_version}, "
+        f"source={MODEL_SOURCE}"
     )
 
     yield

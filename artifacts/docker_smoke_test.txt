@@ -1,0 +1,21 @@
+﻿Model loaded: SupplyRiskClassifier, version=4, source=local
+{"timestamp": "2026-12-13T15:29:22.506524+00:00", "request_id": "ab360ce7-bef2-410f-8c31-3ec632d548ab", "method": "GET", "endpoint": "/health", "status_code": 200, "latency_ms": 3.27, "model_version": "4", "run_id": "3b59893acdde443ba773d3f56ed376d8", "prediction": null}
+INFO:     172.17.0.1:64948 - "GET /health HTTP/1.1" 200 OK
+{"timestamp": "2026-12-13T15:29:30.473147+00:00", "request_id": "5bb70772-ffe9-4fac-b429-d6364e98441b", "method": "GET", "endpoint": "/version", "status_code": 200, "latency_ms": 2.22, "model_version": "4", "run_id": "3b59893acdde443ba773d3f56ed376d8", "prediction": null}
+INFO:     172.17.0.1:55594 - "GET /version HTTP/1.1" 200 OK
+{"timestamp": "2026-12-13T15:29:47.892280+00:00", "request_id": "a000ce52-4d10-4d8d-876b-73a5625d309a", "method": "POST", "endpoint": "/predict", "status_code": 200, "latency_ms": 92.56, "model_version": "4", "run_id": "3b59893acdde443ba773d3f56ed376d8", "prediction": 1}
+INFO:     172.17.0.1:57442 - "POST /predict HTTP/1.1" 200 OK
+{"timestamp": "2026-12-13T15:31:59.169855+00:00", "request_id": "454c6d96-c073-468f-8d0b-64a4b342f488", "method": "GET", "endpoint": "/health", "status_code": 200, "latency_ms": 1.02, "model_version": "4", "run_id": "3b59893acdde443ba773d3f56ed376d8", "prediction": null}
+INFO:     172.17.0.1:59252 - "GET /health HTTP/1.1" 200 OK
+{"timestamp": "2026-12-13T15:32:06.470495+00:00", "request_id": "658ce5fc-639f-4120-a10b-8c4073dddfa7", "method": "GET", "endpoint": "/version", "status_code": 200, "latency_ms": 0.79, "model_version": "4", "run_id": "3b59893acdde443ba773d3f56ed376d8", "prediction": null}
+INFO:     172.17.0.1:65320 - "GET /version HTTP/1.1" 200 OK
+docker : INFO:     Started server process [1]
+строка:1 знак:1
++ docker logs supply-risk-container 2>&1 | Out-File -Encoding utf8 arti ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (INFO:     Started server process [1]:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)

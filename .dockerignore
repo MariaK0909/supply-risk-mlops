@@ -1,0 +1,17 @@
+
+.venv
+venv
+.git
+.vscode
+__pycache__
+**/__pycache__
+*.pyc
+.pytest_cache
+.env
+mlflow.db
+mlruns
+mlartifacts
+logs
+requirements-lock-windows.txt
+models/degraded_v3.joblib
+models/baseline_v1.joblib
