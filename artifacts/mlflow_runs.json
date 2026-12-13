@@ -1,12 +1,12 @@
 {
     "baseline_v1": {
-        "run_id": "b3a73139856f40be854cfe584eb9554f",
-        "model_uri": "models:/m-c2b5bf7e8c114689b756822dbde7681b",
+        "run_id": "f0be8d84cef8433f964368737a0c7606",
+        "model_uri": "models:/m-e0f880e83cc8430ca0710b3929dbc7d7",
         "quality_gate": true
     },
     "candidate_v2": {
-        "run_id": "516fe3788ad54307b004c6a798413169",
-        "model_uri": "models:/m-e8d4f63c4af44b789f6dc83d4fd1f42a",
+        "run_id": "3b59893acdde443ba773d3f56ed376d8",
+        "model_uri": "models:/m-cd07f49e7a0441138066d165574f077c",
         "quality_gate": true
     }
 }
