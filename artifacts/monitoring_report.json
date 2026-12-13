@@ -1,0 +1,29 @@
+{
+    "generated_at": "2026-12-13T16:44:20.514186+00:00",
+    "scope": "all available request logs",
+    "total_requests": 13,
+    "prediction_requests": 5,
+    "successful_predictions": 3,
+    "server_errors": 0,
+    "server_error_rate_pct": 0.0,
+    "invalid_requests": 2,
+    "invalid_request_rate_pct": 40.0,
+    "mean_prediction_latency_ms": 149.16,
+    "p95_prediction_latency_ms": 368.59,
+    "stockout_risk_predictions": 1,
+    "stockout_risk_rate_pct": 33.33,
+    "model_versions": [
+        "4"
+    ],
+    "thresholds": {
+        "max_error_rate_pct": 1.0,
+        "max_invalid_rate_pct": 5.0,
+        "max_p95_latency_ms": 500.0,
+        "min_sample_size": 30
+    },
+    "alerts": [
+        "HIGH_INVALID_REQUEST_RATE",
+        "INSUFFICIENT_SAMPLE_SIZE"
+    ],
+    "status": "WARNING"
+}
