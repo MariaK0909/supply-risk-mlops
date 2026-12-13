@@ -178,13 +178,22 @@ def track_experiments():
                 model.predict(example)
             )
 
+
             # Save trained model to MLflow
             model_info = mlflow.sklearn.log_model(
                 sk_model=model,
                 name="model",
                 signature=signature,
                 input_example=example,
-                code_paths=[str(ROOT / "pipeline")]
+                code_paths=[str(ROOT / "pipeline")],
+                skops_trusted_types=(
+                    [
+                        "pipeline.features.add_features",
+                        "sklearn.tree._tree.Tree"
+                    ]
+                    if model_name == "candidate_v2"
+                    else []
+                )
             )
 
             run_ids[model_name] = {
@@ -192,6 +201,7 @@ def track_experiments():
                 "model_uri": model_info.model_uri,
                 "quality_gate": gate["passed"]
             }
+
 
             print(f"\nTracked: {model_name}")
             print(f"Run ID: {run.info.run_id}")
