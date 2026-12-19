@@ -1,0 +1,2 @@
+﻿{"timestamp": "2026-12-19T14:53:30.128824+00:00", "request_id": "8058ad3a-7543-4179-ad9a-0895c8c18938", "method": "POST", "endpoint": "/predict", "status_code": 200, "latency_ms": 541.25, "model_version": "3", "run_id": "f0be8d84cef8433f964368737a0c7606", "prediction": 1}
+{"timestamp": "2026-12-19T15:06:41.804049+00:00", "request_id": "47b1baa0-2212-4871-972d-f827100d80e6", "method": "POST", "endpoint": "/predict", "status_code": 200, "latency_ms": 222.73, "model_version": "4", "run_id": "3b59893acdde443ba773d3f56ed376d8", "prediction": 0}
