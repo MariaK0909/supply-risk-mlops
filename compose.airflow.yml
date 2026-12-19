@@ -1,0 +1,54 @@
+
+services:
+
+  mlflow:
+    image: supply-risk-airflow:1.0
+    entrypoint: /bin/bash
+    command:
+      - -c
+      - |
+        mkdir -p /opt/airflow/mlflow-data/artifacts
+        /opt/airflow/ml-venv/bin/mlflow server \
+          --backend-store-uri sqlite:////opt/airflow/mlflow-data/mlflow.db \
+          --serve-artifacts \
+          --artifacts-destination /opt/airflow/mlflow-data/artifacts \
+          --default-artifact-root mlflow-artifacts:/ \
+          --host 0.0.0.0 \
+          --port 5000 \
+          --workers 1 \
+          --allowed-hosts "mlflow:5000,localhost:5000,localhost:5001,127.0.0.1:5001"
+    ports:
+      - "127.0.0.1:5001:5000"
+    volumes:
+      - mlflow-data:/opt/airflow/mlflow-data
+
+  airflow:
+    image: supply-risk-airflow:1.0
+    command: standalone
+    depends_on:
+      - mlflow
+    environment:
+      AIRFLOW__CORE__EXECUTOR: SequentialExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/project/dags
+      AIRFLOW__CORE__MAX_ACTIVE_RUNS_PER_DAG: "1"
+      AIRFLOW__WEBSERVER__WORKERS: "1"
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      PROJECT_DIR: /opt/airflow/project
+      ML_PYTHON: /opt/airflow/ml-venv/bin/python
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: sqlite:////opt/airflow/data/airflow.db
+      AIRFLOW__LOGGING__BASE_LOG_FOLDER: /opt/airflow/data/logs
+    ports:
+      - "127.0.0.1:8090:8080"
+    volumes:
+      - airflow-data:/opt/airflow/data
+      - ./dags:/opt/airflow/project/dags:ro
+      - ./pipeline:/opt/airflow/project/pipeline:ro
+      - ./eval:/opt/airflow/project/eval:ro
+      - ./requirements.txt:/opt/airflow/project/requirements.txt:ro
+      - ./airflow_workspace:/opt/airflow/workspace
+    restart: "no"
+
+volumes:
+  airflow-data:
+  mlflow-data:
