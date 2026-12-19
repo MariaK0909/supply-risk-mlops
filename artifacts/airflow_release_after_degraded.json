@@ -1,0 +1,17 @@
+{
+    "registered_model": "SupplyRiskClassifier",
+    "champion": "2",
+    "previous": "1",
+    "models": {
+        "baseline_v1": {
+            "registry_version": "1",
+            "run_id": "dd756f706acd4b4d9b7359eed794990d",
+            "model_uri": "models:/m-760e0cdaca134b73b459d34a739e65df"
+        },
+        "candidate_v2": {
+            "registry_version": "2",
+            "run_id": "0cef42ab06bb43ea8ddd4ef52a01d507",
+            "model_uri": "models:/m-b90a9ada2d6c4d7baaaef26ef84614cf"
+        }
+    }
+}

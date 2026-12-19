@@ -1,0 +1,12 @@
+﻿
+
+Algorithm : SHA256
+Hash      : 58FEDA1FF7B19AD365457F933835B5C621F52E5683973191D4F0BD67220C4C0E
+Path      : C:\Users\Maria\ML_Projects\supply-risk-mlops\artifacts\airflow_release_before_degraded.json
+
+Algorithm : SHA256
+Hash      : 58FEDA1FF7B19AD365457F933835B5C621F52E5683973191D4F0BD67220C4C0E
+Path      : C:\Users\Maria\ML_Projects\supply-risk-mlops\artifacts\airflow_release_after_degraded.json
+
+
+
