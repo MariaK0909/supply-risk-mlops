@@ -1,4 +1,3 @@
-
 name: Supply Risk Predictor CI
 
 on:
@@ -37,6 +36,13 @@ jobs:
         run: |
           mkdir -p artifacts
           python -m pytest tests/ -v --junitxml=artifacts/ci_test_report.xml
+
+      - name: Evaluate candidate_v2 and run quality gate
+        run: |
+          python -m pipeline.generate_data
+          python -m pipeline.train
+          python -m pipeline.evaluate
+          python -m pipeline.quality_gate --model candidate_v2
 
       - name: Upload test report
         if: always()
